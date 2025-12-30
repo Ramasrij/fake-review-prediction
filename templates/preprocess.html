@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+</head>
+<style>
+    .bk {
+        background-color: rgb(79, 122, 66);
+    }
+
+
+    .back {
+        width: 30rem;
+        margin: auto;
+        background-color: rgba(255, 247, 246, 0.5);
+    }
+    .back1 {
+        width: 48rem;
+        margin: auto;
+
+    }
+
+    .hidden {
+        display: block;
+    }
+</style>
+<script>
+
+    function logout() {
+        var result = confirm("Do you want to Logout?");
+
+         if (result) {
+            window.location = "/"
+        } else {
+            window.location = "/preprocess"
+        }
+    }
+
+</script>
+
+<body>
+    <nav class="navbar navbar-expand-sm bg-secondary p-1">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link text-white" href="{{ url_for('home') }}"> Home | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('upload') }}"> Upload | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('preprocess') }}"> Preprocess | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('feature') }}">Feature Extraction | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('traintest') }}"> Train-Test Split | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('modeltraining') }}"> Training Model | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('prediction') }}"> FAKE REVIEW PREDICTION | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="#" onclick="logout()">Logout </a>
+            </li>
+        </ul>
+    </nav>
+
+
+    <form id="file-upload-form">
+        <div class="container p-5" id="upload-form">
+            <div class="card p-4 mt-5 back text-center">
+                <h6 class="text-center"><u>PREPROCESS</u></h6>
+                <div class="row mt-3">
+                    <div class="col">
+                        <button class="btn btn-danger rounded-cirlce" formaction="{{ url_for('preprocess') }}"> Preprocess</button>
+                        <a class="btn btn-primary rounded-cirlce" href="{{ url_for('feature') }}">Next <i class="bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="container back1">
+        <table class="table text-center">
+            <thead class="table-danger">
+                <tr>
+
+            <th>
+              Post Text
+            </th>
+                    <th>
+                        Sentiment
+                    </th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in data %}
+           <tr class="text-center">
+            <td>{{row[0]}}</td>
+               <td>{{row[2]}}</td>
+          </tr>
+          {% endfor %}
+              </tbody>
+          </table>
+        
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+</head>
+<style>
+        body {
+            background-image: url('static/images/upload.jpg');
+            background-size: cover;
+
+        }
+    .bk {
+        background-color: rgb(79, 122, 66);
+    }
+
+    .item:hover {
+        border: dashed;
+    }
+
+    .active {
+        border: dashed;
+        border-color: rgb(255, 255, 255);
+
+    }
+
+    .back {
+        width: 65rem;
+        margin: auto;
+        background-color: rgba(255, 247, 246, 0.5);
+    }
+
+    .back1 {
+        width: 48rem;
+        height: 4rem;
+        margin: auto;
+        background-color: rgba(255, 247, 246, 0.5);
+    }
+
+    .hidden {
+        display: block;
+    }
+</style>
+<script>
+
+    function logout() {
+        var result = confirm("Do you want to Logout?");
+
+         if (result) {
+            window.location = "/"
+        } else {
+            window.location = "/traintest"
+        }
+    }
+
+</script>
+
+<body>
+    <div class="moving-object"></div>
+    <nav class="navbar navbar-expand-sm bg-secondary p-1">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link text-white" href="{{ url_for('home') }}"> Home | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('upload') }}"> Upload | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('preprocess') }}"> Preprocess | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('feature') }}">Feature Extraction | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('traintest') }}"> Train-Test Split | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('modeltraining') }}"> Training Model | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="{{ url_for('prediction') }}"> FAKE REVIEW PREDICTION | </a>
+            </li>
+            <li>
+                <a class="nav-link text-white" href="#" onclick="logout()">Logout </a>
+            </li>
+        </ul>
+    </nav>
+    <script>
+        function textbox1() {
+            var textbox1 = parseInt(document.getElementById("trainingpercentage").value);
+            var textbox2 = parseInt(document.getElementById("testingpercentage").value);
+            var total = document.getElementById("total").value;
+            if (textbox1 > 0 && textbox1 < 100) {
+                var a = 100 - textbox1;
+                document.getElementById("testingpercentage").value = a;
+
+                var b = (total * textbox1) / 100;
+                document.getElementById("trainingrecords").value = b;
+
+                var c = (total * a) / 100;
+                document.getElementById("testingrecords").value = c;
+
+            }
+        }
+
+    </script>
+    <form id="file-upload-form">
+        <div class="container p-5" id="upload-form">
+            <div class="card p-5 mt-5 back text-center">
+                <h6 class="text-center"><u>TRAIN - TEST SPLIT</u></h6>
+                <div class="row mt-3">
+                    <div class="col">
+                        <button class="btn btn-dark rounded-cirlce"> Split</button>
+                        <a class="btn btn-primary rounded-cirlce" href="{{ url_for('modeltraining') }}">Next <i
+                                class="bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col">
+                        <label>Total Records :</label>
+                    </div>
+                    <div class="col">
+                        <input type="text" id="total" value="200" class="form-control" readonly>
+                    </div>
+                    <div class="col">
+                        <label>Training Set :</label>
+                    </div>
+                    <div class="col">
+                        <input type="text" id="trainingpercentage" class="form-control" placeholder="Training Set" onchange="textbox1()">
+                    </div>
+                    <div class="col">
+                        <label>Training Number Of Records :</label>
+                    </div>
+                    <div class="col">
+                        <input type="text" id="trainingrecords" placeholder="Training Records" class="form-control"
+                            onchange="textbox1()" readonly>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col">
+                        <label>Total Records :</label>
+                    </div>
+                    <div class="col">
+                        <input type="text" id="total" value="200" class="form-control" readonly>
+                    </div>
+                    <div class="col">
+                        <label>Testing Set :</label>
+                    </div>
+                    <div class="col">
+                        <input type="text" id="testingpercentage" placeholder="Testing Set" class="form-control"
+                            readonly>
+                    </div>
+                    <div class="col">
+                        <label>Testing Number Of Records :</label>
+                    </div>
+                    <div class="col">
+                        <input type="text" id="testingrecords" placeholder="Testing Records" class="form-control"
+                            readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+  <div class='light x1'></div>
+    <div class='light x2'></div>
+    <div class='light x3'></div>
+    <div class='light x4'></div>
+    <div class='light x5'></div>
+    <div class='light x6'></div>
+    <div class='light x7'></div>
+    <div class='light x8'></div>
+    <div class='light x9'></div>
+</body>
+
+</html>

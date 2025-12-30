@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+env/
+
+# ML / Data
+*.pkl
+*.joblib
+*.h5
+*.csv
+*.xlsx
+
+# OS
+.DS_Store
